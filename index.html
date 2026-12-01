@@ -108,6 +108,11 @@
       transition: border-color 0.2s, background-color 0.2s;
     }
 
+    input::placeholder {
+      color: #64748b;
+      font-weight: 500;
+    }
+
     input.has-prefix { padding-left: 2rem; }
     input.has-suffix { padding-right: 2.2rem; }
 
@@ -258,14 +263,14 @@
       <div class="input-group">
         <label for="visitors">Monthly Website Visitors</label>
         <div class="input-wrapper">
-          <input type="number" id="visitors" value="25000" min="0" step="100">
+          <input type="number" id="visitors" min="0" step="100" placeholder="e.g. 25000" autocomplete="off">
         </div>
       </div>
 
       <div class="input-group">
         <label for="cr">Current Conversion Rate</label>
         <div class="input-wrapper">
-          <input type="number" id="cr" class="has-suffix" value="1.5" min="0" max="100" step="0.1">
+          <input type="number" id="cr" class="has-suffix" min="0" max="100" step="0.1" placeholder="e.g. 1.5" autocomplete="off">
           <span class="suffix">%</span>
         </div>
       </div>
@@ -274,7 +279,7 @@
         <label for="aov">Average Order / Lead Value</label>
         <div class="input-wrapper">
           <span class="prefix">$</span>
-          <input type="number" id="aov" class="has-prefix" value="120" min="0" step="5">
+          <input type="number" id="aov" class="has-prefix" min="0" step="5" placeholder="e.g. 120" autocomplete="off">
         </div>
       </div>
     </div>
@@ -282,15 +287,15 @@
     <div class="baseline-bar">
       <div class="baseline-item">
         <span>Current Monthly Conversions</span>
-        <strong id="base-conversions">375</strong>
+        <strong id="base-conversions">0</strong>
       </div>
       <div class="baseline-item">
         <span>Current Monthly Revenue</span>
-        <strong id="base-monthly">$45,000</strong>
+        <strong id="base-monthly">$0</strong>
       </div>
       <div class="baseline-item">
         <span>Current Annual Run Rate</span>
-        <strong id="base-annual">$540,000</strong>
+        <strong id="base-annual">$0</strong>
       </div>
     </div>
 
@@ -300,28 +305,28 @@
       <!-- 15% -->
       <div class="scenario-card">
         <span class="badge">+15% Optimization</span>
-        <div class="new-cr">New CR: <strong id="cr-15">1.73%</strong></div>
-        <div class="monthly-gain" id="gain-m-15">+$6,750</div>
+        <div class="new-cr">New CR: <strong id="cr-15">0.00%</strong></div>
+        <div class="monthly-gain" id="gain-m-15">+$0</div>
         <div class="monthly-label">extra revenue / month</div>
-        <div class="annual-gain" id="gain-y-15">+$81,000 / year</div>
+        <div class="annual-gain" id="gain-y-15">+$0 / year</div>
       </div>
 
       <!-- 30% -->
       <div class="scenario-card">
         <span class="badge">+30% Optimization</span>
-        <div class="new-cr">New CR: <strong id="cr-30">1.95%</strong></div>
-        <div class="monthly-gain" id="gain-m-30">+$13,500</div>
+        <div class="new-cr">New CR: <strong id="cr-30">0.00%</strong></div>
+        <div class="monthly-gain" id="gain-m-30">+$0</div>
         <div class="monthly-label">extra revenue / month</div>
-        <div class="annual-gain" id="gain-y-30">+$162,000 / year</div>
+        <div class="annual-gain" id="gain-y-30">+$0 / year</div>
       </div>
 
       <!-- 50% -->
       <div class="scenario-card">
         <span class="badge">+50% Optimization</span>
-        <div class="new-cr">New CR: <strong id="cr-50">2.25%</strong></div>
-        <div class="monthly-gain" id="gain-m-50">+$22,500</div>
+        <div class="new-cr">New CR: <strong id="cr-50">0.00%</strong></div>
+        <div class="monthly-gain" id="gain-m-50">+$0</div>
         <div class="monthly-label">extra revenue / month</div>
-        <div class="annual-gain" id="gain-y-50">+$270,000 / year</div>
+        <div class="annual-gain" id="gain-y-50">+$0 / year</div>
       </div>
     </div>
 
@@ -390,7 +395,18 @@ eConversions * aov;
       input.addEventListener('input', calculate);
     });
 
-    calculate();
+    const allInputs = [visitorsInput, crInput, aovInput];
+
+function resetFieldsOnLoad() {
+  allInputs.forEach(input => {
+    input.value = '';
+  });
+  calculate();
+}
+
+window.addEventListener('DOMContentLoaded', resetFieldsOnLoad);
+window.addEventListener('pageshow', resetFieldsOnLoad);
+    
   </script>
 </body>
 </html>
