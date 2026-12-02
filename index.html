@@ -360,8 +360,10 @@
     function calculate() {
       const visitors = Math.max(0, parseFloat(visitorsInput.value) || 0);
       const cr = Math.max(0, parseFloat(crInput.value) || 0);
-      const aov = Math.max(0, parseFloat
-eConversions * aov;
+      const aov = Math.max(0, parseFloat(aovInput.value) || 0);
+
+      const baseConversions = visitors * (cr / 100);
+      const baseMonthly = baseConversions * aov;
       const baseAnnual = baseMonthly * 12;
 
       document.getElementById('base-conversions').textContent = formatNumber(baseConversions);
